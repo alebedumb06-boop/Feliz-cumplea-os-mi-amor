@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumpleaños, mi amor 💗</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Pacifico&display=swap');
+
+  :root{
+    --pink:#ffd6e7;
+    --pink2:#f8b8d1;
+    --peach:#ffe1c7;
+    --lavender:#ddd5ff;
+    --blue:#cfeeff;
+    --mint:#d8f5e7;
+    --cream:#fffaf7;
+    --text:#5f5260;
+    --dark:#493d4b;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'DM Sans',sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 10% 10%, rgba(255,214,231,.8), transparent 28%),
+      radial-gradient(circle at 90% 20%, rgba(207,238,255,.75), transparent 28%),
+      radial-gradient(circle at 50% 100%, rgba(221,213,255,.75), transparent 35%),
+      var(--cream);
+  }
+
+  button{font:inherit}
+
+  /* ---------- PORTADA ---------- */
+  #cover{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      linear-gradient(135deg, #fff5fa 0%, #fff0f5 35%, #eef8ff 100%);
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+
+  #cover.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+
+  .cover-content{
+    position:relative;
+    z-index:5;
+    padding:25px;
+    max-width:1000px;
+  }
+
+  .mini-heart{
+    font-size:34px;
+    animation:heartbeat 1.2s infinite;
+  }
+
+  .birthday-title{
+    margin:12px 0 20px;
+    font-family:'Pacifico',cursive;
+    font-size:clamp(3rem, 8vw, 7.5rem);
+    line-height:1.08;
+    background:linear-gradient(90deg,#f28bb6,#a99af5,#6fc9d8,#f3a37b,#f28bb6);
+    background-size:300% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:gradientMove 5s linear infinite, titleFloat 3s ease-in-out infinite;
+    text-shadow:0 8px 25px rgba(194,135,166,.18);
+  }
+
+  .cover-subtitle{
+    font-size:clamp(1rem,2vw,1.35rem);
+    color:#806d7e;
+    margin:0 auto 28px;
+  }
+
+  .continue-btn{
+    border:0;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,#ee91b9,#a899ed);
+    padding:15px 28px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:1rem;
+    box-shadow:0 12px 30px rgba(180,126,164,.25);
+    transition:transform .25s, box-shadow .25s;
+  }
+
+  .continue-btn:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 18px 35px rgba(180,126,164,.34);
+  }
+
+  .balloon{
+    position:absolute;
+    width:70px;
+    height:88px;
+    border-radius:50% 50% 45% 45%;
+    opacity:.72;
+    animation:balloonFloat 5s ease-in-out infinite;
+  }
+  .balloon:after{
+    content:"";
+    position:absolute;
+    width:1px;
+    height:120px;
+    background:#bdaeb9;
+    top:83px;
+    left:50%;
+  }
+  .b1{left:7%;top:17%;background:#f8b8d1;animation-delay:-1s}
+  .b2{right:8%;top:13%;background:#cfeeff;animation-delay:-2s}
+  .b3{left:14%;bottom:10%;background:#ddd5ff;animation-delay:-3s}
+  .b4{right:15%;bottom:12%;background:#ffe1c7;animation-delay:-4s}
+
+  .confetti{
+    position:absolute;
+    width:10px;height:18px;
+    border-radius:4px;
+    opacity:.65;
+    animation:confettiFall 6s linear infinite;
+  }
+  .c1{left:20%;top:-30px;background:#f28bb6}
+  .c2{left:35%;top:-50px;background:#8ed5df;animation-delay:1s}
+  .c3{left:60%;top:-20px;background:#b19df3;animation-delay:2s}
+  .c4{left:78%;top:-70px;background:#f5b47e;animation-delay:3s}
+  .c5{left:50%;top:-80px;background:#9bd8b8;animation-delay:4s}
+
+  /* ---------- APP ---------- */
+  #main{
+    display:none;
+    min-height:100vh;
+    padding:28px 16px 60px;
+  }
+  #main.visible{display:block}
+
+  .container{max-width:1050px;margin:auto}
+
+  header{
+    text-align:center;
+    padding:22px 10px 14px;
+  }
+
+  .small-title{
+    font-family:'Pacifico',cursive;
+    font-size:clamp(2rem,5vw,4rem);
+    margin:0;
+    background:linear-gradient(90deg,#e889b2,#998ce6,#6dbbc7);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  header p{margin:10px auto 0;max-width:700px;line-height:1.7}
+
+  .tabs{
+    position:sticky;
+    top:10px;
+    z-index:20;
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin:18px auto 30px;
+    padding:8px;
+    width:max-content;
+    max-width:100%;
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:999px;
+    box-shadow:0 10px 28px rgba(104,83,102,.1);
+  }
+
+  .tab{
+    border:0;
+    background:transparent;
+    color:#756477;
+    padding:11px 19px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:700;
+    transition:.25s;
+  }
+  .tab.active{
+    background:linear-gradient(135deg,#ffd1e3,#dcd5ff);
+    color:#5a4b5a;
+  }
+
+  .tab-content{display:none;animation:fadeIn .5s ease}
+  .tab-content.active{display:block}
+
+  .story{
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+  }
+
+  .paragraph{
+    background:rgba(255,255,255,.75);
+    border:1px solid rgba(255,255,255,.95);
+    padding:25px clamp(20px,5vw,42px);
+    border-radius:28px;
+    box-shadow:0 12px 30px rgba(100,76,96,.08);
+    line-height:1.85;
+    font-size:1.04rem;
+  }
+
+  .paragraph h2{
+    margin:0 0 10px;
+    color:#8b6d88;
+    font-family:'Pacifico',cursive;
+    font-weight:400;
+    font-size:1.8rem;
+  }
+
+  .paragraph p{margin:0}
+
+  /* ---------- TARJETAS FLIP ---------- */
+  .memory-wrap{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px;
+    margin:2px 0;
+  }
+
+  .memory{
+    perspective:1100px;
+    min-height:260px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .memory-inner{
+    position:relative;
+    width:100%;
+    height:260px;
+    transform-style:preserve-3d;
+    transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+
+  .memory.flipped .memory-inner{transform:rotateY(180deg)}
+
+  .memory-face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 14px 35px rgba(90,70,90,.13);
+  }
+
+  .memory-front{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:linear-gradient(135deg,#ffdce9,#d9f0ff);
+    border:3px solid rgba(255,255,255,.9);
+  }
+
+  .memory:nth-child(2) .memory-front{background:linear-gradient(135deg,#e5ddff,#fff0d8)}
+  .memory:nth-child(3) .memory-front{background:linear-gradient(135deg,#d9f6e9,#ffe0ec)}
+  .memory:nth-child(4) .memory-front{background:linear-gradient(135deg,#d9ecff,#f3ddff)}
+
+  .placeholder{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    color:#76657a;
+  }
+
+  .placeholder .icon{font-size:55px}
+  .placeholder strong{font-size:1.15rem}
+  .placeholder small{opacity:.75}
+
+  .memory-back{
+    transform:rotateY(180deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+    text-align:center;
+    background:rgba(255,255,255,.96);
+    border:2px solid #f2d8e5;
+  }
+
+  .memory-back p{
+    margin:0;
+    line-height:1.7;
+    font-size:1rem;
+  }
+
+  .hint{
+    text-align:center;
+    font-size:.88rem;
+    color:#917f90;
+    margin:-12px 0 2px;
+  }
+
+  .end-note{
+    margin-top:35px;
+    padding:30px;
+    text-align:center;
+    border-radius:30px;
+    background:linear-gradient(135deg,rgba(255,214,231,.7),rgba(221,213,255,.7),rgba(207,238,255,.7));
+  }
+
+  .end-note h2{
+    font-family:'Pacifico',cursive;
+    font-weight:400;
+    margin:0 0 10px;
+    font-size:2rem;
+  }
+
+  .heart{
+    display:inline-block;
+    animation:heartbeat 1.2s infinite;
+  }
+
+  @keyframes gradientMove{
+    0%{background-position:0% 50%}
+    100%{background-position:300% 50%}
+  }
+  @keyframes titleFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+  }
+  @keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    20%{transform:scale(1.18)}
+    40%{transform:scale(1)}
+  }
+  @keyframes balloonFloat{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-25px) rotate(4deg)}
+  }
+  @keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg)}
+    100%{transform:translateY(110vh) rotate(540deg)}
+  }
+  @keyframes fadeIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  @media(max-width:700px){
+    .memory-wrap{grid-template-columns:1fr}
+    .memory,.memory-inner{min-height:235px;height:235px}
+    .tabs{width:100%;overflow:auto;justify-content:flex-start}
+    .tab{white-space:nowrap;padding:10px 15px}
+    .paragraph{font-size:1rem}
+    .balloon{width:48px;height:64px}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================
+     PORTADA DE CUMPLEAÑOS
+     ========================= -->
+<section id="cover">
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+  <div class="balloon b3"></div>
+  <div class="balloon b4"></div>
+
+  <span class="confetti c1"></span>
+  <span class="confetti c2"></span>
+  <span class="confetti c3"></span>
+  <span class="confetti c4"></span>
+  <span class="confetti c5"></span>
+
+  <div class="cover-content">
+    <div class="mini-heart">💗</div>
+    <h1 class="birthday-title">FELIZ CUMPLEAÑOS<br>MI AMOR</h1>
+    <p class="cover-subtitle">
+      Hola amor, hoy que es su dia especial, prepare esto para usted...
+    </p>
+    <button class="continue-btn" onclick="enterPage()">
+      Presionar para continuar ✨
+    </button>
+  </div>
+</section>
+
+<!-- =========================
+     PÁGINA PRINCIPAL
+     ========================= -->
+<main id="main">
+  <div class="container">
+
+    <header>
+      <h1 class="small-title">Nuestra historia desde mis ojos💕</h1>
+      <p>
+        Hay cosas que no siempre sé cómo decirle en persona,
+        así que decidí escribirlas aquí, poquito a poquito.
+      </p>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" onclick="showTab(1)">Cómo empezó 💗</button>
+      <button class="tab" onclick="showTab(2)">Lo que descubrí 🌷</button>
+      <button class="tab" onclick="showTab(3)">Por qué lo amo ✨</button>
+    </nav>
+
+    <!-- ================= TAB 1 ================= -->
+    <section id="tab1" class="tab-content active">
+      <div class="story">
+
+        <article class="paragraph">
+          <h2>Todo comenzó...</h2>
+          <p>
+            Todavia recuerdo el primer dia que hablamos como si fuera ayer, recuerdo cuando me llego su mensaje, andaba como loco preguntandole a mis primas si lo conocian por que segun yo yo lo habia visto antes jaja, pero creo que responderle ese mensaje es lo mejor que he hecho en mi vida, no me arrepiento de nada, conocerlo y conocerlo bien es lo mejor que me ha pasado en la vida, cuando empezamos a hablar jamas pense que ibamos a tener esto que tenemos ahora, nunca crei que lo iba a amar tanto...          </p>
+        </article>
+
+        <div class="memory-wrap">
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+                  <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 5.05.38 PM.jpeg" style="width: 200px; height: 300px;">
+                  <strong>FOTO 1</strong>
+                  <small>Tócame para descubrir algo</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>
+                  Esta fue nuestra primer foto, y es una de mis favoritas, ese dia me di cuenta de lo mucho que amo estar con usted, y de la paz y tranquilidad que me hacia sentir, sin duda alguna  ya estaba enamorado.      </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+               <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.37 PM (1).jpeg" style="width: 200px; height: 300px;">
+                  <strong>FOTO 2</strong>
+                  <small>Tócame para descubrir algo</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>
+                  Esta fue la primera vez que mimimos juntos, y el dia que me pidio que fuera su novio, ese fue uno de los dias mas felices de mi vida, y el dia que atesorare toda mi vida..
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hint">Toca las imágenes para darles la vuelta 💞</div>
+
+        <article class="paragraph">
+          <h2>Y poco a poco...</h2>
+          <p>
+            Lo empece a amar, quisiera de verdad poder explicarle con palabras lo mucho que lo amo, de como quisiera poder pasar todo el dia acostado en su pecho y descansar de todo, mi amor, mi bebé, mi guapo, mi novio y mi lugar seguro siempre, muchas gracias por estar con migo siempre, no sabe lo importante que es para mi tenerlo en mi vida, y no que va pasar y que va ser de mi el dia que lo pierda, de verdad nisiquiera me gusta pensar en eso, por que no se que seria de mi sin usted, literalmente estoy llorando mientras escribo esto, quisiera que usted me dudrara toda la vida si es posible..        </p>
+        </article>
+
+        <div class="memory-wrap">
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+               <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.36 PM (1).jpeg" style="width: 200px; height: 300px;">
+                  <strong>FOTO 3</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>Recuerdo este dia muy bien, nuestro primer viaje juntos, y el dia en el que me di cuenta que queria ir a todos lados con usted y jamas dejarlo solito, amo ese dia, de mis dias y salidas favoritos, fue tan lindo estar, usted, yo y el mar, solo nosotros..</p>
+              </div>
+            </div>
+          </div>
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+               <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.35 PM (2).jpeg" style="width: 230px; height: 310px;">
+                  <strong>FOTO 4</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>El dia que me llevo a probar los churros por primera vez, y me robo mi horchata ladron JAJAJA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 2 ================= -->
+    <section id="tab2" class="tab-content">
+      <div class="story">
+
+        <div class="memory-wrap">
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+          <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.14 PM (3).jpeg" style="width: 230px; height: 310px;">
+                  <strong>FOTO 5</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>Si supiera como amo esa sonrisa tan linda que tiene, y sus dientitos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <article class="paragraph">
+          <h2>Entonces entendí...</h2>
+          <p>
+            Recuerdo el dia que me puse a llorar como niño pequeño cuando no se despidio en la noche, pense que usted no me queria, pense que no le gustaba como yo creia, pense que nunca me iba a querer, y que yo era tonto por creerlo, tenia tanto miedo de perderlo, entonces ese dia entendi lo importante que se habia vuelto para mi, ese dia entendi que lo amaba y que lo queria por completo en mi vida...
+          </p>
+        </article>
+
+        <div class="memory-wrap">
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+                  <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.16 PM.jpeg" style="width: 230px; height: 310px;">
+
+                  <strong>FOTO 6</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>Creo que no puedo decir nada mas de esta foto, solo se que la amo asi como lo amo a usted, creo que es mi favorita jaja, es que me representa, me gusta mucho andar con usted en todo lado, y aunque ahora no salimos mucho pues de todos modos me encanta andar con usted.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+                   <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.14 PM.jpeg" style="width: 230px; height: 310px;">
+
+
+                  <strong>FOTO 7</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>Uno de mis dias favoritos, ver spiderman con la persona que amo, que mas le puedo pedir a la vida </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <article class="paragraph">
+          <h2>Los pequeños detalles</h2>
+          <p>
+           Yo no necesite tocarlo, verlo o besarlo para darme cuenta de que era la persona indicada para mi 💗<br> , cada noche que me acompaño cuando tenia que desvelarme haciendo trabajos, todas las llamadas, aunque ahora no las hacemos y de verdad que extraño eso, de alguna manera eso me hacia sentir muy bien, tranquilo, y me gusta tanto hablar con usted, por eso aveces le insisto, bueno, eran esos pequeños detalles, cada consejo, cada palabra de aliento se metian en mi corazon, es por eso que usted esta metido en mi corazon como ningun otro.
+          </p>
+        </article>
+
+        <div class="memory-wrap">
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+                    <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.15 PM (2).jpeg" style="width: 230px; height: 310px;">
+                  <strong>FOTO 8</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>Esta es una de mis fotos favoritas, es que como le explico? que temendo guapo que es mi novio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 3 ================= -->
+    <section id="tab3" class="tab-content">
+      <div class="story">
+
+        <article class="paragraph">
+          <h2>Y ahora...</h2>
+          <p>
+Y Ahora solo puedo decir, LO AMO, se que no estoy ni serca de ser el mejor, se que me hace falta mucho para ser perfecto para usted, pero me estoy esforzando, he tratado de cambiar, aunque no se si lo he logrado, he intentado dejar de sobrepensar, y lo he logrado, espero que lo note amor, aunque lo unico que ahora me pasa es que no puedo vivir sin pensar con usted, lo extraño demasiado todo el dia, quisiera poder estar en su casa cuando llega de trabajar, quisiera poder abrazarlo y besarlo todos los dias, se que por los momentos no se puede pero, de verdad espero que algun dia si 💗<br>.
+          </p>
+        </article>
+
+        <div class="memory-wrap">
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+                    <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.26 PM.jpeg" style="width: 200px; height: 300px;">
+                  <strong>FOTO 9</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>Se que he dicho esto muchas veces, pero este fue uno de mis dias favoritos tambien, me encanto verlo pintar, me encanta tanto pasar tiempo sano con usted, y ver como hace cosas para complir mis caprichos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+                   <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.16 PM (2).jpeg" style="width: 200px; height: 300px;">
+                  <strong>FOTO 10</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>JAJAJA y como olvidar este dia, andaba de enojon mi bebé, me encanta tanto, de verdad jaja..</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <article class="paragraph">
+          <h2>Lo amo porque...</h2>
+          <p>
+            No solo amo su sonrisa, es que todo, amo su forma de ser, amor cuando anda de enojon, amo salir con usted, besarlo, abrazarlo, dormir en su pecho, amo su gran corazon, por sobre todas las cosas, amo su buen corazon, amo lo fuerte que es, amo como a pesar de todo sigue adelante, ay no voy a llorar JAJAJ, espero que sepa y que nunca se le olvide lo orgulloso que esta su principe de usted, el orgullo que me da ser su novio, el orgullo que me da de lo trabajador que es, y ANIMOS MI AMOR, se que ahora es dificil, se que no la esta pasando bien en su trabajo, se que lo cargan y se estresa mucho, pero animos mi vida, animos, yo se que yo no soy la gran cosa, y tambien se que no ayuda de nada, pero que no se le olvide que lo amo demasiado, lo AMO demasiado 💗<br>.
+          </p>
+        </article>
+
+        <div class="memory-wrap">
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+                   <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.36 PM (4).jpeg" style="width: 300px; height: 400px;">
+                  <strong>FOTO 11</strong>
+                  <small>Tócame</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>De verdad que amo su sonrisa, jamas habia conocido a alguien con una sonrisa tan linda como la suya</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <article class="paragraph">
+          <h2>Feliz cumpleaños, mi amor</h2>
+          <p>
+            Estos 4 meses que llevamos hablando, el tiempo que llevo de conocerlo, han sido los mejores meses de mi vida, eh aprendido tanto de usted, y espero seguir haciendolo, no sabe cuanto le agradezco a Dios por haberlo puesto en mi camino❤️‍🩹, no sabe lo feliz que me hace saber que usted esta a mi lado, y espero que usted también este feliz a mi lado, lo amo mucho💕
+Es por eso que hoy le deseo un feliz cumpleaños, espero este sea el primero de muchos cumpleaños a su lado, espero siempre poder estar en esta fecha actualizandole esta pagina web que hice para usted, FELIZ CUMPLE MI AMOR, que Dios lo bendiga, hoy, mañana, y el resto de su vida, que lo cuide a donde sea que vaya, ya le he pedido que lo haga, asi que lo hara, y pues yo, yo lo amo demasiado..
+          </p>
+        </article>
+
+        <div class="memory-wrap">
+          <div class="memory" onclick="flipCard(this)">
+            <div class="memory-inner">
+              <div class="memory-face memory-front">
+                <div class="placeholder">
+                    <img src="C:\Users\usuario\Downloads\Mi amorcito y yo\WhatsApp Image 2026-08-26 at 4.59.13 PM.jpeg" style="width: 250px; height: 350px;">
+                  <strong>FOTO FINAL</strong>
+                  <small>Tócame para descubrir el último mensaje</small>
+                </div>
+              </div>
+              <div class="memory-face memory-back">
+                <p>
+                  Nuestra ultima salida hasta ahora, nunca voy a poder agradecerle todo lo que hace para hacerme y verme feliz, gracias amor, se que no es facil tratar con migo entonces muchas gracias.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="end-note">
+          <h2>No importa lo que pase, no importa donde este, siempre sera usted<span class="heart">❤️</span></h2>
+          <p>Hecho con amor, solamente para usted.</P>
+          </p>FELIZ CUMPLE MI AMOR.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  function enterPage(){
+    const cover = document.getElementById('cover');
+    const main = document.getElementById('main');
+    cover.classList.add('hidden');
+    setTimeout(() => {
+      main.classList.add('visible');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }, 350);
+  }
+
+  function showTab(number){
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+    document.getElementById('tab' + number).classList.add('active');
+    document.querySelectorAll('.tab')[number - 1].classList.add('active');
+
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function flipCard(card){
+    card.classList.toggle('flipped');
+  }
+</script>
+
+</body>
+</html>
